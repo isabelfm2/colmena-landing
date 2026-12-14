@@ -27,7 +27,7 @@ bajo `/colmena-landing/`.
 Mientras no existan se ve un placeholder. Al agregar uno, anotá su ruta en
 `ARCHIVOS` (js/config.js):
 
-- `img/investigacion-problema.jpg`
+- `img/imagen-investigacion.jpg`
 - `img/render-proa.jpg`
 - `img/render-cronopios.jpg`
 - `img/video-poster.jpg`

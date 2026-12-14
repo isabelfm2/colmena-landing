@@ -8,9 +8,10 @@ export const PLATAFORMA = 'https://isabelfm2.github.io/colmena-web/';
 
 /** Imágenes y video que YA existen. Al agregar un archivo, anotá acá su ruta;
  *  mientras no esté en la lista se ve el recuadro y no se pide nada.
- *  El video va directo en index.html. Rutas posibles: img/investigacion-problema.jpg, img/render-proa.jpg,
+ *  El video va directo en index.html. Rutas posibles: img/imagen-investigacion.jpg, img/render-proa.jpg,
  *  img/render-cronopios.jpg */
 export const ARCHIVOS = [
+  'img/imagen-investigacion.jpg',
   'img/render-proa.jpg',
   'img/render-cronopios.jpg',
 ];
