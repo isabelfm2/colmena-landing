@@ -1,0 +1,22 @@
+IMÁGENES DE LAS PIEZAS EXPOSITIVAS (/catalogo/piezas)
+
+Un render por pieza, con fondo transparente:
+
+    public/piezas/<id>.png          <id> es el de src/data/piezas.json
+                                    (totem, muro, mesa, portico, cabina)
+
+- Cuadrados (recomendado 1600 × 1600 px). Si no son cuadrados, los puntos
+  de las partes quedan corridos.
+- Si la imagen no está, se ve un recuadro gris con el nombre.
+
+RESALTADO DE UNA PARTE (opcional)
+
+    public/piezas/<id>/<parte>.png
+
+Una imagen del mismo tamaño que la de la pieza, transparente, con solo esa
+parte pintada. Se anota en el campo "overlay" de la parte:
+
+    "overlay": "/piezas/totem/panel.png"
+
+Si una parte no tiene overlay, se marca con un círculo en el punto
+"hotspot": { "x": 50, "y": 20 }  (porcentaje desde la izquierda y desde arriba).

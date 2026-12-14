@@ -1,0 +1,244 @@
+/* ═══════════════════════════════════════════════════════════
+   COLMENA · landing — escenas
+   ═══════════════════════════════════════════════════════════ */
+
+/* logo pintado en el color del texto (trae sus líneas de construcción) */
+.logo{
+  aspect-ratio:2660/1300;
+  background:currentColor;
+  -webkit-mask:url(../brand/logo-colmena.svg) center/contain no-repeat;
+  mask:url(../brand/logo-colmena.svg) center/contain no-repeat;
+}
+
+/* ══════════ 01 · PORTADA ══════════ */
+.portada__construccion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.portada__marca{position:absolute;left:35%;width:30%;top:24%}
+.portada__lema{
+  position:absolute;
+  left:var(--mx);right:var(--mx);
+  top:80.5%;
+  padding-top:1.4vh;
+  text-align:center;
+  font-size:clamp(34px,3.75vw,80px);
+}
+
+/* ══════════ 02 · LA PROPUESTA ══════════ */
+.problema__texto{font-family:var(--titulo);font-size:var(--t-titulo);line-height:1.02;letter-spacing:-.02em}
+.problema__texto span{opacity:.12}
+
+/* ══════════ 03 · QUÉ ES COLMENA ══════════ */
+.concepto__intro{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;gap:4vh;
+  padding:0 var(--mx);
+  color:var(--negro);
+}
+.concepto__intro h2{font-size:clamp(48px,5vw,110px);text-transform:uppercase}   /* 96 a 1920 */
+.concepto__intro p{font-size:clamp(17px,1.05vw,21px);max-width:44ch}
+.concepto__cuerpo{position:absolute;inset:0}
+
+/* tres hexágonos de punta arriba en escalera, pegados por los lados */
+.identidades{
+  --h:min(22vh,14vw);
+  --w:calc(var(--h) * .866);
+  position:absolute;
+  left:calc(50% - var(--w) * 1.9);
+  top:17%;
+  width:calc(var(--w) * 2);
+  height:calc(var(--h) * 2.5);
+}
+.identidad{
+  position:absolute;
+  left:calc(var(--i) * var(--w) / 2);
+  bottom:calc(var(--i) * var(--h) * .75);
+  width:var(--w);
+  height:var(--h);
+}
+.identidad svg{display:block;width:100%;height:100%;overflow:visible}
+.identidad polygon{stroke:var(--negro);stroke-width:.7}
+.identidad[data-tipo="civico"] polygon{fill:var(--civico)}
+.identidad[data-tipo="migratoria"] polygon{fill:var(--migratoria)}
+.identidad[data-tipo="artistica"] polygon{fill:var(--artistica)}
+.identidad__num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--t-cuerpo)}
+.identidad__nombre{
+  position:absolute;
+  left:calc(100% + 2px);
+  top:80%;
+  white-space:nowrap;
+  text-transform:uppercase;
+  font-size:var(--t-sub);
+  line-height:1.2;
+}
+.identidad__nombre small{display:block;font-size:var(--t-etiqueta);color:var(--gris-2);letter-spacing:.06em}
+.identidades__texto{
+  position:absolute;
+  left:0;
+  top:calc(100% + 8vh);
+  width:max(36ch,calc(var(--w) * 3.4));
+  font-size:clamp(17px,1.05vw,21px);
+}
+
+/* ══════════ 04 · CONSTELACIÓN ══════════ */
+.constelacion{position:absolute;inset:0;width:100%;height:100%}
+.constelacion__grilla{stroke:rgba(136,136,136,.35);stroke-width:1;stroke-dasharray:3 4}
+.constelacion__linea,.nodo path{stroke:var(--rojo);stroke-width:1.5}
+.nodo text{font-family:var(--mono);font-size:var(--t-cuerpo);fill:var(--tinta)}
+.constelacion__usuarios{margin-top:6vh;color:var(--gris);max-width:30ch}
+
+/* ══════════ transición en diagonal ══════════ */
+.diagonal{
+  position:absolute;
+  left:50%;top:50%;
+  width:220vmax;
+  transform:translate(-50%,-50%) rotate(-28deg);
+}
+.diagonal p{
+  white-space:nowrap;
+  font-size:var(--t-display);
+  line-height:1.22;
+  text-transform:uppercase;
+  color:var(--celeste-p);
+  will-change:transform;
+}
+#e04b .reja{display:none}
+
+/* ══════════ 05 · SIETE ESPACIOS ══════════ */
+.mapa{display:flex;align-items:center;justify-content:center;padding:1vh 0}
+.mapa__caja{position:relative;height:100%;max-width:100%;aspect-ratio:1000/1106.4}
+.mapa__caja svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa-comunas path{fill:none;stroke:rgba(136,136,136,.55);stroke-width:1;stroke-dasharray:3 4}
+.mapa-contorno{fill:none;stroke:var(--gris);stroke-width:1;stroke-dasharray:4 4}
+.mapa-pin path{stroke:var(--tinta);stroke-width:1;fill:none}
+.guias{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.guias line{stroke:var(--gris-2);stroke-width:1}
+.tarjeta{
+  position:absolute;
+  width:calc(2.6 * (100% - 2 * var(--mx)) / 12);
+  border:1px solid var(--gris-2);
+  padding:1vh .8vw;
+  background:var(--blanco);
+  font-size:var(--t-etiqueta);
+  line-height:1.5;
+  color:var(--gris);
+}
+.tarjeta b{display:block;font-weight:600;color:var(--tinta);text-transform:uppercase}
+.tarjeta.destacada{background:var(--amarillo)}
+
+/* ══════════ 06 · EL KIT ══════════ */
+.escenario{padding:0;overflow:hidden}
+.fichas{position:absolute;inset:0}
+.ficha-pieza{position:absolute;left:0;top:0}
+.ficha-pieza i{position:absolute;inset:0;background:var(--amarillo)}
+.ficha-pieza span{
+  position:absolute;
+  left:0;top:100%;
+  margin-top:2.4vh;
+  white-space:nowrap;
+  font-size:var(--t-etiqueta);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+/* ══════════ 07 · CASOS PILOTO ══════════ */
+/* render casi a pantalla completa, después el recorrido a todo el ancho */
+.sala-intro{
+  height:100vh;
+  height:100svh;
+  padding:7vh var(--mx) 4vh;
+  display:flex;
+  flex-direction:column;
+  gap:2.5vh;
+  background:var(--blanco);
+}
+.sala-intro h2{font-size:var(--t-titulo)}
+.sala-intro .ph{position:relative;flex:1;min-height:0}
+.sala-tramo .visor{position:absolute;inset:0}
+.sala-rotulo{position:absolute;left:var(--mx);bottom:5vh;z-index:2}
+.sala-rotulo .sub{font-family:var(--titulo)}
+
+/* ══════════ 08 · VIDEO ══════════ */
+.video{position:absolute;z-index:4;left:0;right:0;margin:0 auto;top:19%;width:min(66vw,calc(62vh * 16 / 9))}
+.video .etiqueta{padding:.7vh 0}
+.video__marco{position:relative;aspect-ratio:16/9;border:1px solid var(--tinta);background:var(--blanco)}
+.video__marco video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* botones propios: solo si el script cargó (si no, quedan los nativos) */
+.video__poster,.video__play,.video__controles{display:none}
+.con-controles .video__poster{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.con-controles .video__marco.sonando .video__poster{display:none}
+.con-controles .video__play{
+  display:block;
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  z-index:3;
+  width:clamp(72px,8vw,150px);aspect-ratio:1;
+  padding:0;border:0;background:none;cursor:pointer;
+  mix-blend-mode:difference;          /* se ve sobre cuadros claros y oscuros */
+  transition:opacity .2s ease;
+}
+.con-controles .video__marco{cursor:pointer}
+.video__play svg{display:block;width:100%;height:100%}
+.video__play circle,.video__play path{fill:none;stroke:var(--blanco);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.video__pausa{display:none}
+.sonando .video__play{opacity:0;pointer-events:none}
+.sonando.mostrar .video__play,.video__play:focus-visible{opacity:1;pointer-events:auto}
+.sonando .video__triangulo{display:none}
+.sonando .video__pausa{display:block}
+.con-controles .video__controles{display:flex;align-items:center;gap:1.5vw;padding-top:1.2vh}
+.video__barra{flex:1;height:20px;cursor:pointer;background:linear-gradient(var(--gris-2),var(--gris-2)) center/100% 1px no-repeat}
+.video__barra i{display:block;width:0;height:3px;margin-top:8.5px;background:var(--tinta)}
+.video__sonido{
+  font-family:var(--mono);font-size:var(--t-etiqueta);text-transform:uppercase;letter-spacing:.08em;
+  background:none;color:var(--tinta);border:0;padding:.3em 0;cursor:pointer;
+  text-decoration:underline;text-underline-offset:.35em;min-width:13em;text-align:right;
+}
+
+/* ══════════ 09 · CIERRE ══════════ */
+.cierre{
+  position:absolute;inset:0;
+  z-index:3;
+  color:var(--tinta);
+  overflow:hidden;
+  pointer-events:none;
+}
+.cierre__link{pointer-events:auto}
+.cierre__hex{
+  position:absolute;left:50%;top:50%;
+  background:var(--naranja);
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+}
+.cierre .logo{position:absolute;left:var(--mx);top:16%;width:15vw}
+.cierre__lema{
+  position:absolute;
+  left:var(--mx);
+  top:48%;
+  max-width:14ch;
+  font-family:var(--titulo);
+  font-size:clamp(48px,5.73vw,130px);   /* 110 a 1920 */
+  line-height:.95;
+  letter-spacing:-.03em;
+}
+.cierre__link{
+  position:absolute;
+  left:var(--mx);
+  top:84%;
+  padding-top:1.6vh;
+  color:var(--tinta);
+  font-size:var(--t-cuerpo);
+  text-decoration:underline;
+  text-underline-offset:.35em;
+  text-decoration-thickness:1px;
+}
+
+@media (max-width:860px){
+  .portada__marca{left:18%;width:64%}
+  #e02 .ph{top:66%}
+  .mapa{opacity:.25}
+  .identidades{--h:16vh;left:8%}
+  .identidad__nombre{font-size:15px}
+  .identidades__texto{width:80vw}
+  .tarjeta{position:static;width:auto}
+  .tarjetas{position:absolute;left:18px;right:18px;top:24%;display:grid;gap:6px}
+  .guias{display:none}
+  .video{width:92vw}
+  .cierre .logo{width:44vw}
+}

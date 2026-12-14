@@ -1,0 +1,154 @@
+/* ═══════════════════════════════════════════════════════════
+   COLMENA · landing — sistema (bitácora + panel)
+   Color plano, líneas de 1 px, grilla visible. Sin sombras,
+   degradados ni esquinas redondeadas.
+   ═══════════════════════════════════════════════════════════ */
+
+:root{
+  --oscuro:#27282D;
+  --negro:#000;
+  --blanco:#fff;
+  --amarillo:#F7F5BC;
+  --banda:#FFFCB1;
+  --celeste:#7CD0DA;
+  --celeste-p:#D6F5F9;
+  --naranja:#F9A81C;
+  --tinta:#111;
+  --gris:#555;
+  --gris-2:#888;
+  --rojo:#E8231A;
+
+  /* tipos de recuerdo: solo en su contexto */
+  --civico:#B79CE0;
+  --migratoria:#FBF3B8;
+  --artistica:#EE4A12;
+
+  --titulo:Helvetica,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  /* escala, medida sobre 1920 px de ancho */
+  --t-display:clamp(52px,6.25vw,140px);   /* 120 */
+  --t-titulo:clamp(34px,3.33vw,72px);     /* 64  */
+  --t-sub:clamp(20px,1.55vw,32px);        /* 30  */
+  --t-cuerpo:clamp(15px,1.02vw,20px);     /* 19  */
+  --t-etiqueta:clamp(12px,.72vw,14px);
+
+  --mx:5vw;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--oscuro);
+  color:var(--tinta);
+  font-family:var(--mono);
+  font-size:var(--t-cuerpo);
+  line-height:1.5;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;margin:0;line-height:.95;letter-spacing:-.02em}
+p,figure,blockquote{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+
+/* ───────── escenas y tonos ───────── */
+
+#relato{position:relative;z-index:1}
+.escena{position:relative}
+.escena[data-fondo="blanco"]{background:var(--blanco)}
+.escena[data-fondo="oscuro"]{background:var(--oscuro)}
+.escena[data-fondo="negro"]{background:var(--negro)}
+.escena[data-fondo="amarillo"]{background:var(--amarillo)}
+.escena[data-fondo="celeste"]{background:var(--celeste-p)}
+
+.escena{--texto:var(--tinta);--linea:rgba(136,136,136,.25);--fondo:var(--blanco);color:var(--texto)}
+.escena[data-fondo="oscuro"]{--texto:var(--amarillo);--linea:rgba(247,245,188,.2);--fondo:var(--oscuro)}
+.escena[data-fondo="negro"]{--texto:var(--celeste-p);--linea:transparent;--fondo:var(--negro)}
+.escena[data-fondo="amarillo"]{--fondo:var(--amarillo);--linea:rgba(136,136,136,.13)}
+.escena[data-fondo="celeste"]{--fondo:var(--celeste-p)}
+/* los cortes entre escenas: una línea fina punteada */
+.escena + .escena{border-top:1px dashed rgba(136,136,136,.6)}
+
+.pin{
+  position:relative;
+  height:100vh;
+  height:100svh;
+  width:100%;
+  overflow:hidden;
+}
+
+/* ───────── la grilla: 12 columnas y módulos de la bitácora ───────── */
+
+.reja{position:absolute;inset:0;pointer-events:none}
+.reja i{position:absolute;background:var(--linea)}
+.reja i.v{top:0;bottom:0;width:1px}
+.reja i.h{left:0;right:0;height:1px}
+
+/* bloque alineado: --c columna, --n cuántas, --t y --b en % de alto */
+.b{
+  position:absolute;
+  left:calc(var(--mx) + (var(--c) - 1) * (100% - 2 * var(--mx)) / 12);
+  width:calc(var(--n) * (100% - 2 * var(--mx)) / 12);
+  top:calc(var(--t) * 1%);
+  padding:.7vh .8vw 0;
+}
+.b[style*="--b:"]{bottom:calc((100 - var(--b)) * 1%)}
+
+/* cruces chicas en las esquinas de bloque */
+.cruces::before,.cruces::after{content:"+";position:absolute;font:400 13px/1 var(--mono);color:var(--texto)}
+.cruces::before{left:-4px;top:-7px}
+.cruces::after{right:-4px;bottom:-6px}
+
+/* ───────── tipografía ───────── */
+
+.rotulo,.etiqueta{
+  font-family:var(--mono);
+  font-size:var(--t-etiqueta);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  line-height:1.6;
+}
+.rotulo sup{font-size:.9em}
+.cuerpo{font-size:var(--t-cuerpo);line-height:1.55;max-width:40ch}
+.sub{font-size:var(--t-sub);line-height:1.05}
+
+/* ───────── canvas 3D: vive dentro del bloque que lo usa ───────── */
+
+.lienzo3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+body > .lienzo3d{display:none}
+.foto3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* ───────── placeholders de imagen ───────── */
+
+.ph{
+  position:absolute;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    linear-gradient(to top right,transparent calc(50% - .6px),var(--linea) 50%,transparent calc(50% + .6px)),
+    linear-gradient(to top left,transparent calc(50% - .6px),var(--linea) 50%,transparent calc(50% + .6px)),
+    var(--fondo);
+  outline:1px solid var(--linea);
+  outline-offset:-1px;
+}
+.ph::after{
+  content:"+ " attr(data-rotulo);
+  text-align:center;
+  font-size:var(--t-etiqueta);
+  letter-spacing:.08em;
+  background:var(--fondo);
+  padding:.4em .6em;
+}
+.ph.cargada{background:none}
+.ph.cargada::after{display:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-width:860px){
+  :root{--mx:18px;--t-cuerpo:14px}
+  .b{left:var(--mx);width:calc(100% - 2 * var(--mx))}
+}
